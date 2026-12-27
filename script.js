@@ -48,3 +48,82 @@ $('closeGift').onclick=()=>{$('giftReveal').hidden=true;gift.classList.remove('o
 $('playConfetti').onclick=()=>launchConfetti(200);
 $('fireworksBtn').onclick=()=>fireworks();
 setTimeout(()=>launchConfetti(90),600);
+
+/* ---------- 🎉 Celebration upgrade ---------- */
+const PARTY_EMOJIS=['🎉','🎂','🎈','🎁','🥳','⭐','💖','🍰','🎊','🧁'];
+let partyOn=false,partyTimers=[];
+function emojiRain(count){
+  count=count||36;
+  for(let i=0;i<count;i++){
+    const s=document.createElement('span');s.className='emoji-drop';
+    s.textContent=PARTY_EMOJIS[Math.random()*PARTY_EMOJIS.length|0];
+    s.style.left=(Math.random()*96)+'vw';
+    s.style.fontSize=(20+Math.random()*24)+'px';
+    s.style.animationDuration=(2.6+Math.random()*2.2)+'s';
+    s.style.animationDelay=(Math.random()*1.4)+'s';
+    document.body.appendChild(s);setTimeout(()=>s.remove(),6500);
+  }
+}
+function confettiCannons(){
+  const flash=document.createElement('div');flash.className='cannon-flash';document.body.appendChild(flash);setTimeout(()=>flash.remove(),400);
+  launchConfetti(120,20,canvas.height*.85);
+  launchConfetti(120,canvas.width*.3,canvas.height*.85);
+  launchConfetti(120,canvas.width*.7,canvas.height*.85);
+  launchConfetti(120,canvas.width-20,canvas.height*.85);
+  playPopBurst();
+}
+function playPopBurst(){
+  try{
+    if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+    [0,.12,.24,.36].forEach(d=>{
+      const t=audioCtx.currentTime+d,o=audioCtx.createOscillator(),g=audioCtx.createGain();
+      o.type='square';o.frequency.setValueAtTime(900,t);o.frequency.exponentialRampToValueAtTime(120,t+.12);
+      g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.14);
+      o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+.15);
+    });
+  }catch(e){}
+}
+function megaFireworks(){
+  let bursts=0;
+  const iv=setInterval(()=>{
+    launchConfetti(90,Math.random()*canvas.width,Math.random()*canvas.height*.45);
+    playPopBurst();bursts++;
+    if(bursts>=10)clearInterval(iv);
+  },450);
+}
+function discoDots(){
+  for(let i=0;i<26;i++){
+    const d=document.createElement('div');d.className='disco-dot';
+    d.style.background=COLORS[Math.random()*COLORS.length|0];
+    d.style.left=(Math.random()*98)+'vw';d.style.top=(Math.random()*92)+'vh';
+    d.style.animationDelay=(Math.random()*1.5)+'s';
+    document.body.appendChild(d);setTimeout(()=>d.remove(),5000);
+  }
+}
+function setPartyStatus(txt){const el=$('partyStatus');if(el)el.textContent=txt;}
+function toggleParty(){
+  const btn=$('partyBtn');
+  partyOn=!partyOn;
+  document.body.classList.toggle('party-on',partyOn);
+  btn.classList.toggle('on',partyOn);
+  btn.textContent=partyOn?'🪩 STOP THE PARTY':'🪩 PARTY MODE';
+  if(partyOn){
+    setPartyStatus('🎉 PARTY MODE ON — go Yashu, go! 🎉');
+    confettiCannons();emojiRain(30);megaFireworks();discoDots();
+    if(!playing)toggleMusic();
+    partyTimers.push(setInterval(()=>confettiCannons(),4200));
+    partyTimers.push(setInterval(()=>emojiRain(24),5200));
+    partyTimers.push(setInterval(()=>{launchConfetti(80,Math.random()*canvas.width,Math.random()*canvas.height*.4);},2600));
+    partyTimers.push(setInterval(()=>discoDots(),3800));
+  }else{
+    partyTimers.forEach(clearInterval);partyTimers=[];
+    setPartyStatus('Party paused 😴 — tap PARTY MODE to restart it!');
+  }
+}
+const pb=$('partyBtn');if(pb)pb.onclick=toggleParty;
+const cb=$('cannonBtn');if(cb)cb.onclick=()=>{confettiCannons();setPartyStatus('💥 Cannons fired! 💥');};
+const er=$('emojiRainBtn');if(er)er.onclick=()=>{emojiRain(40);setPartyStatus('🌧️ It\u2019s raining emojis! 🌧️');};
+const mf=$('megaFireworksBtn');if(mf)mf.onclick=()=>{megaFireworks();setPartyStatus('🎆 Happy Birthday Yashu! 🎆');};
+// longer welcome celebration
+setTimeout(()=>{launchConfetti(120);},700);
+setTimeout(()=>{emojiRain(18);},1400);
