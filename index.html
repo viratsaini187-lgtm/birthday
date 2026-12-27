@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Happy Birthday Yashu! 🎂</title>
+<meta name="description" content="A birthday surprise for Yashu, the world's best little brother."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div class="bg"></div>
+<button class="audio-btn" id="audioBtn" aria-label="Toggle birthday music">♪</button>
+<main class="card" id="card">
+  <header class="card-header">
+    <div class="badge">For my little brother 💙</div>
+    <h1 class="title" id="title">Happy Birthday</h1>
+    <div class="name" id="name">Yashu 🎉</div>
+    <p class="subtitle">The best little brother in the whole world — this page was made just for you!</p>
+    <p class="tap-hint">Psst… tap anywhere for sparkles ✨</p>
+  </header>
+
+  <section class="cake-section">
+    <div class="cake" id="cake">
+      <div class="cake-filling"></div>
+      <div class="candle"><div class="flame"></div><div class="wick"></div></div>
+      <div class="candle"><div class="flame"></div><div class="wick"></div></div>
+      <div class="candle"><div class="flame"></div><div class="wick"></div></div>
+      <div class="candle"><div class="flame"></div><div class="wick"></div></div>
+      <div class="candle"><div class="flame"></div><div class="wick"></div></div>
+    </div>
+    <p class="blow-hint" id="blowHint">👉 Tap each candle — or blow into your mic!</p>
+    <div class="btn-row">
+      <button class="wish-btn" id="wishBtn">💨 Blow Them All!</button>
+      <button class="btn btn-outline hidden" id="relightBtn">🔥 Light Them Again</button>
+    </div>
+  </section>
+
+  <section class="wish-section" id="wishSection" hidden>
+    <div class="wish-card">
+      <h2>✨ Your Wish, Yashu ✨</h2>
+      <p class="wish-text">May every wish you blow out this year come true — more games won, more laughs shared, and cake. Lots and lots of cake. 🎂</p>
+      <div class="sign">— With all my love, your big sibling 💙</div>
+    </div>
+  </section>
+
+  <section class="game-section">
+    <h2>🎈 Pop the Balloons!</h2>
+    <p class="game-sub">Tap every balloon to pop it and collect a secret message.</p>
+    <div class="balloon-yard" id="balloonYard"></div>
+    <p class="score" id="score">Balloons popped: 0 / 8</p>
+    <button class="btn btn-outline hidden" id="resetBalloons">🎈 New Balloons</button>
+    <p class="secret-msg" id="secretMsg" hidden></p>
+  </section>
+
+  <section class="reasons-section">
+    <h2>💙 Why You're the Best Little Brother</h2>
+    <div class="reason-card" id="reasonCard" role="button" tabindex="0" aria-label="Next reason">
+      <div class="reason-emoji" id="reasonEmoji">😄</div>
+      <p class="reason-text" id="reasonText">Tap the card for the next reason…</p>
+      <div class="reason-dots" id="reasonDots"></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-outline" id="prevReason">⬅️ Prev</button>
+      <button class="btn btn-primary" id="nextReason">One More ➡️</button>
+    </div>
+  </section>
+
+  <section class="letter-section">
+    <h2>💌 A Letter For You</h2>
+    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open Yashu's letter">
+      <div class="env-body"></div><div class="env-flap"></div><div class="env-seal">❤️</div>
+      <div class="env-hint">Tap to open your letter</div>
+    </div>
+    <div class="letter hidden" id="letter">
+      <p>Dear Yashu,</p>
+      <p>Happy birthday, little brother! 🎂</p>
+      <p>Watching you grow up has been one of the best parts of my life — your energy, your jokes, and your big heart make every day better. Even when we fight over silly things, you're my favourite person to come home to.</p>
+      <p>I hope this year brings you everything you dream of. Keep being curious, keep being kind, and keep annoying me — just a little bit. 😉</p>
+      <p>I'm always in your corner. Always.</p>
+      <p class="letter-sign">— Your big sibling, forever 💙</p>
+    </div>
+  </section>
+
+  <section class="meter-section">
+    <h2>💖 The Little Brother Love Meter</h2>
+    <p class="game-sub">Keep tapping the button — see how high it goes!</p>
+    <div class="meter-track"><div class="meter-fill" id="meterFill"></div><span class="meter-label" id="meterLabel">0%</span></div>
+    <button class="wish-btn" id="meterBtn">💖 Tap for Love</button>
+  </section>
+
+  <section class="gift-section">
+    <div class="gift" id="gift" role="button" tabindex="0" aria-label="Open your birthday gift">
+      <div class="gift-lid"></div><div class="gift-box"></div><div class="gift-ribbon-v"></div><div class="gift-ribbon-h"></div><div class="gift-bow"></div>
+      <div class="gift-hint">🎁 Tap to open</div>
+    </div>
+    <div class="gift-reveal" id="giftReveal" hidden>
+      <div class="reveal-inner">
+        <button class="close-btn" id="closeGift" aria-label="Close gift">✕</button>
+        <h2>Surprise, Yashu! 🎉</h2>
+        <p id="giftMessage">You just unlocked: unlimited hugs, one free “get out of trouble” pass (redeemable with me), and a lifetime supply of being my favourite little brother. 💙</p>
+        <div class="gift-actions">
+          <button class="btn btn-primary" id="fireworksBtn">🎆 Fireworks!</button>
+          <button class="btn btn-outline" id="playConfetti">Launch Confetti 🎉</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wishes-section">
+    <h2>For You, Yashu</h2>
+    <ul class="wishes-list">
+      <li>May every candle you blow out carry a wish that comes true. 🕯️</li>
+      <li>Another year older, another year more awesome. 😎</li>
+      <li>Keep being exactly the wonderful little brother you are. 💙</li>
+      <li>Hope your day is full of cake, games, and laughter. 🎂🎮</li>
+    </ul>
+  </section>
+
+  <footer class="card-footer">
+    <div class="date" id="date"></div>
+    <p class="made-with">Made with ❤️ by your big sibling, for Yashu</p>
+  </footer>
+</main>
+<canvas id="confetti" class="confetti"></canvas>
+<script src="script.js"></script>
+</body>
+</html>
